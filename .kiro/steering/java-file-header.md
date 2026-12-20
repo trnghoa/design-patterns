@@ -15,7 +15,6 @@ When creating new Java files, ALWAYS include this exact file header at the top o
  * @(#)<FileName>.java
  *
  * Copyright 2026 by hoa.tn.
- * All rights reserved.
  */
 ```
 

@@ -2,7 +2,6 @@
  * @(#)AdapterDemo.java
  *
  * Copyright 2026 by hoa.tn.
- * All rights reserved.
  */
 package hoa.tran.patterns.structures.adapter;
 import java.util.List;
