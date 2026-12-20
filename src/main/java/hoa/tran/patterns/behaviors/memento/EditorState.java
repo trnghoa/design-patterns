@@ -4,7 +4,7 @@
  * Copyright 2026 by hoa.tn.
  * All rights reserved.
  */
-package hoa.tran.patterns.behaviors.momento;
+package hoa.tran.patterns.behaviors.memento;
 /**
  * The memento. A snapshot of the editor's content at one moment. It cannot be changed after it
  * is created, so a saved state stays exactly as it was, whatever the editor does later.

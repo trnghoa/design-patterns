@@ -1,51 +1,75 @@
-# design-patterns
+# Design Patterns in Java: Gang of Four (GoF) examples
 
-Small, runnable Java examples of the classic Gang of Four design patterns. Every pattern lives in its own package, uses a realistic scenario (property photos, floor plans, listings, orders), and comes with a `*Demo` class you can run plus a JUnit test.
+Runnable Java examples of 16 classic **Gang of Four (GoF) design patterns**: creational, structural and behavioral. Each pattern lives in its own package and uses a realistic scenario, such as property photos, floor plans, real estate listings and orders, instead of abstract `Foo` and `Bar` classes. Every pattern comes with a UML class diagram (Mermaid), a `*Demo` class you can run, and a JUnit test.
 
-Each category has a `Notes.md` with a one-line summary of every pattern, a Mermaid class diagram, and explanations of the code:
+```mermaid
+mindmap
+  root((GoF design patterns))
+    Creational
+      Builder
+      Factory Method
+      Singleton
+      Prototype
+    Structural
+      Composite
+      Proxy
+      Adapter
+      Decorator
+      Facade
+      Flyweight
+    Behavioral
+      Strategy
+      Observer
+      Command
+      Memento
+      State
+      Iterator
+```
 
-- [Creational patterns](src/main/java/hoa/tran/patterns/creations/Notes.md)
-- [Structural patterns](src/main/java/hoa/tran/patterns/structures/Notes.md)
-- [Behavioral patterns](src/main/java/hoa/tran/patterns/behaviors/Notes.md)
+Each category folder has its own README with a one-line summary of every pattern, a class diagram, and an explanation of the code:
+
+- [Creational design patterns](src/main/java/hoa/tran/patterns/creations/)
+- [Structural design patterns](src/main/java/hoa/tran/patterns/structures/)
+- [Behavioral design patterns](src/main/java/hoa/tran/patterns/behaviors/)
 
 ## Patterns
 
 All packages are under `src/main/java/hoa/tran/patterns/`.
 
-### Creational (`creations/`)
+### Creational patterns
 
 | Pattern | Package | Example | Demo |
 |---|---|---|---|
-| Builder | `builder/` | Configure picture and floor plan products step by step | `BuilderDemo` |
-| Factory Method | `factory/` | A store lets each creator decide which product to make | `FactoryMethodDemo` |
-| Singleton | `singleton/` | One shared, thread-safe price list | `SingletonDemo` |
-| Prototype | `prototype/` | Copy and adjust registered photo-editing presets | `PrototypeDemo` |
+| Builder | [`builder/`](src/main/java/hoa/tran/patterns/creations/builder/) | Configure picture and floor plan products step by step | `BuilderDemo` |
+| Factory Method | [`factory/`](src/main/java/hoa/tran/patterns/creations/factory/) | A store lets each creator decide which product to make | `FactoryMethodDemo` |
+| Singleton | [`singleton/`](src/main/java/hoa/tran/patterns/creations/singleton/) | One shared, thread-safe price list | `SingletonDemo` |
+| Prototype | [`prototype/`](src/main/java/hoa/tran/patterns/creations/prototype/) | Copy and adjust registered photo-editing presets | `PrototypeDemo` |
 
-### Structural (`structures/`)
-
-| Pattern | Package | Example | Demo |
-|---|---|---|---|
-| Composite | `composite/` | Sum expenses over a company tree of employees and departments | `CompositeDemo` |
-| Proxy | `proxy/` | Caching proxy in front of a slow remote image storage | `ProxyDemo` |
-| Adapter | `adapter/` | Read US MLS records through the Danish listing interface | `AdapterDemo` |
-| Decorator | `decorator/` | Add a volume discount by wrapping an order | `DecoratorDemo` |
-| Facade | `facade/` | One `placeOrder` call over inventory, payment, shipping and notification | `FacadeDemo` |
-| Flyweight | `flyweight/` | 10,000 map pins sharing a few pin styles | `FlyweightDemo` |
-
-`structures/Notes.md` also compares **Proxy vs Decorator**.
-
-### Behavioral (`behaviors/`)
+### Structural patterns
 
 | Pattern | Package | Example | Demo |
 |---|---|---|---|
-| Strategy | `strategy/` | Swap pricing (regular, percentage, voucher, buy X get Y) at checkout | `StrategyDemo` |
-| Observer | `observer/` | Email, invoice and dashboard observers follow order status changes | `ObserverDemo` |
-| Command | `command/` | Stack, undo and redo discounts, vouchers and promotions on an order | `CommandDemo` |
-| Memento | `momento/` | Snapshot and undo a property description editor | `MomentoDemo` |
-| State | `state/` | A photo order moves through received, editing, quality check, delivered and cancelled | `StateDemo` |
-| Iterator | `iterator/` | Walk a listing catalog in full, filtered, or page by page | `IteratorDemo` |
+| Composite | [`composite/`](src/main/java/hoa/tran/patterns/structures/composite/) | Sum expenses over a company tree of employees and departments | `CompositeDemo` |
+| Proxy | [`proxy/`](src/main/java/hoa/tran/patterns/structures/proxy/) | Caching proxy in front of a slow remote image storage | `ProxyDemo` |
+| Adapter | [`adapter/`](src/main/java/hoa/tran/patterns/structures/adapter/) | Read US MLS records through the Danish listing interface | `AdapterDemo` |
+| Decorator | [`decorator/`](src/main/java/hoa/tran/patterns/structures/decorator/) | Add a volume discount by wrapping an order | `DecoratorDemo` |
+| Facade | [`facade/`](src/main/java/hoa/tran/patterns/structures/facade/) | One `placeOrder` call over inventory, payment, shipping and notification | `FacadeDemo` |
+| Flyweight | [`flyweight/`](src/main/java/hoa/tran/patterns/structures/flyweight/) | 10,000 map pins sharing a few pin styles | `FlyweightDemo` |
 
-`behaviors/Notes.md` also compares **Command vs Strategy**, which use the same pricing scenario.
+The structural README also compares **Proxy vs Decorator**.
+
+### Behavioral patterns
+
+| Pattern | Package | Example | Demo |
+|---|---|---|---|
+| Strategy | [`strategy/`](src/main/java/hoa/tran/patterns/behaviors/strategy/) | Swap pricing (regular, percentage, voucher, buy X get Y) at checkout | `StrategyDemo` |
+| Observer | [`observer/`](src/main/java/hoa/tran/patterns/behaviors/observer/) | Email, invoice and dashboard observers follow order status changes | `ObserverDemo` |
+| Command | [`command/`](src/main/java/hoa/tran/patterns/behaviors/command/) | Stack, undo and redo discounts, vouchers and promotions on an order | `CommandDemo` |
+| Memento | [`memento/`](src/main/java/hoa/tran/patterns/behaviors/memento/) | Snapshot and undo a property description editor | `MementoDemo` |
+| State | [`state/`](src/main/java/hoa/tran/patterns/behaviors/state/) | A photo order moves through received, editing, quality check, delivered and cancelled | `StateDemo` |
+| Iterator | [`iterator/`](src/main/java/hoa/tran/patterns/behaviors/iterator/) | Walk a listing catalog in full, filtered, or page by page | `IteratorDemo` |
+
+The behavioral README also compares **Command vs Strategy**, which use the same pricing scenario.
 
 ## Requirements
 
@@ -86,18 +110,22 @@ Replace the class name with any other demo, for example `hoa.tran.patterns.behav
 
 ```
 src/main/java/
-├── Main.java                     placeholder entry point for ./gradlew run
-├── LRUCache.java                 extra: LRU cache on LinkedHashMap
-├── SlidingWindowRateLimiter.java extra: per-user sliding window rate limiter
-└── hoa/tran/patterns/
-    ├── creations/                builder, factory, prototype, singleton
-    ├── structures/               adapter, composite, decorator, facade, flyweight, proxy
-    └── behaviors/                command, iterator, momento, observer, state, strategy
-src/test/java/hoa/tran/patterns/  one test per pattern
+├── Main.java                       placeholder entry point for ./gradlew run
+└── hoa/tran/
+    ├── patterns/
+    │   ├── creations/              builder, factory, prototype, singleton
+    │   ├── structures/             adapter, composite, decorator, facade, flyweight, proxy
+    │   └── behaviors/              command, iterator, memento, observer, state, strategy
+    └── exercises/                  LRUCache, SlidingWindowRateLimiter
+src/test/java/hoa/tran/patterns/    one test per pattern
 ```
 
-`LRUCache` and `SlidingWindowRateLimiter` are standalone exercises, not part of the pattern catalog.
+`exercises/` holds standalone coding exercises that are not part of the pattern catalog.
 
 ## Conventions
 
 New Java files start with the file header and Javadoc block described in `.kiro/steering/java-file-header.md`.
+
+## License
+
+[MIT](LICENSE)

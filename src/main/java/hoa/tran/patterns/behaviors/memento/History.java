@@ -4,7 +4,7 @@
  * Copyright 2026 by hoa.tn.
  * All rights reserved.
  */
-package hoa.tran.patterns.behaviors.momento;
+package hoa.tran.patterns.behaviors.memento;
 import java.util.ArrayDeque;
 import java.util.Deque;
 /**

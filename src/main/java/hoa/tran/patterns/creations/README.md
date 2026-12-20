@@ -1,4 +1,4 @@
-# Creation Pattern
+# Creational Design Patterns in Java
 1. Builder pattern: Support to build a complex object, building the object step by step
 2. Factory method pattern: Flexible to build the object and easy to extends
 3. Singleton pattern: Only one instance global
@@ -16,7 +16,7 @@ How to read the arrows:
 
 ## 1. Builder pattern
 
-Code: `builder/`
+Code: [`builder/`](builder/)
 
 ```mermaid
 classDiagram
@@ -104,7 +104,7 @@ Think of ordering a pizza. You don't hand the chef a list of ten values in a fix
 
 ## 2. Factory method pattern
 
-Code: `factory/`
+Code: [`factory/`](factory/)
 
 ```mermaid
 classDiagram
@@ -174,7 +174,7 @@ Think of a restaurant with several kitchens. The ordering process is the same fo
 
 ## 3. Singleton pattern
 
-Code: `singleton/`
+Code: [`singleton/`](singleton/)
 
 ```mermaid
 classDiagram
@@ -213,7 +213,7 @@ Think of the one official price list in a company. Everyone looks at the same co
 
 ## 4. Prototype pattern
 
-Code: `prototype/`
+Code: [`prototype/`](prototype/)
 
 ```mermaid
 classDiagram

@@ -4,7 +4,7 @@
  * Copyright 2026 by hoa.tn.
  * All rights reserved.
  */
-package hoa.tran.patterns.behaviors.momento;
+package hoa.tran.patterns.behaviors.memento;
 import java.util.Objects;
 /**
  * The originator. The object whose state we want to save and restore. It is the only class

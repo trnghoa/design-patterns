@@ -1,10 +1,10 @@
 /*
- * @(#)MomentoTest.java
+ * @(#)MementoTest.java
  *
  * Copyright 2026 by hoa.tn.
  * All rights reserved.
  */
-package hoa.tran.patterns.behaviors.momento;
+package hoa.tran.patterns.behaviors.memento;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
  * @author hoa.tn
  * @since 1.0
  */
-class MomentoTest {
+class MementoTest {
   @Test
   void restorePutsBackTheSavedContent() {
     Editor editor = new Editor();

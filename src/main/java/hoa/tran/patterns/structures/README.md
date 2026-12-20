@@ -1,4 +1,4 @@
-# Structure Pattern
+# Structural Design Patterns in Java
 1. Composite pattern: Treat a single object and a group of objects in the same way, by building them into a tree
 2. Proxy pattern: Put a stand-in object in front of the real one, with the same interface, to control access to it (cache, lazy load, security check, logging)
 3. Adapter pattern: Wrap a class whose interface does not fit, so it can be used through the interface your code expects
@@ -17,7 +17,7 @@ How to read the arrows:
 
 ## 1. Composite pattern
 
-Code: `composite/`
+Code: [`composite/`](composite/)
 
 ```mermaid
 classDiagram
@@ -91,7 +91,7 @@ Think of a company org chart. To find what the company costs, you ask each depar
 
 ## 2. Proxy pattern
 
-Code: `proxy/`
+Code: [`proxy/`](proxy/)
 
 ```mermaid
 classDiagram
@@ -188,7 +188,7 @@ Think of a personal assistant who sits in front of a busy manager. You ask the a
 
 ## 3. Adapter pattern
 
-Code: `adapter/`
+Code: [`adapter/`](adapter/)
 
 ```mermaid
 classDiagram
@@ -280,7 +280,7 @@ Think of a travel plug adapter. Your laptop charger has a European plug and the 
 
 ## 4. Decorator pattern
 
-Code: `decorator/`
+Code: [`decorator/`](decorator/)
 
 Business rule: the product costs $5 per unit. When the order total is more than $20, the client gets 5% off. An order of exactly $20 gets no discount.
 
@@ -369,7 +369,7 @@ Think of gift wrapping. The present inside stays the same. Each layer of wrappin
 
 ## 5. Facade pattern
 
-Code: `facade/`
+Code: [`facade/`](facade/)
 
 ```mermaid
 classDiagram
@@ -472,7 +472,7 @@ Think of a hotel reception desk. You ask for a room, and the receptionist deals 
 
 ## 6. Flyweight pattern
 
-Code: `flyweight/`
+Code: [`flyweight/`](flyweight/)
 
 ```mermaid
 classDiagram

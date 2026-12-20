@@ -1,10 +1,10 @@
 /*
- * @(#)MomentoDemo.java
+ * @(#)MementoDemo.java
  *
  * Copyright 2026 by hoa.tn.
  * All rights reserved.
  */
-package hoa.tran.patterns.behaviors.momento;
+package hoa.tran.patterns.behaviors.memento;
 /**
  * Runs the Memento example. A photographer writes a property description, takes a snapshot
  * before each change, and undoes the changes one by one.
@@ -12,7 +12,7 @@ package hoa.tran.patterns.behaviors.momento;
  * @author hoa.tn
  * @since 1.0
  */
-public class MomentoDemo {
+public class MementoDemo {
   public static void main(String[] args) {
     Editor editor = new Editor();
     History history = new History(editor);

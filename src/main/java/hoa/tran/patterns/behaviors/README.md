@@ -1,4 +1,4 @@
-# Behavioral Pattern
+# Behavioral Design Patterns in Java
 1. Strategy pattern: Swap the way something is calculated without changing the code that uses it
 2. Observer pattern: When one object changes, every object that subscribed to it is told automatically
 3. Command pattern: Pack an action into an object, so it can be stored, logged, undone and redone
@@ -19,7 +19,7 @@ How to read the arrows:
 
 ## 1. Strategy pattern
 
-Code: `strategy/`
+Code: [`strategy/`](strategy/)
 
 ```mermaid
 classDiagram
@@ -94,7 +94,7 @@ Think of a cashier with a drawer of offer cards. The cashier always rings up the
 
 ## 2. Observer pattern
 
-Code: `observer/`
+Code: [`observer/`](observer/)
 
 ```mermaid
 classDiagram
@@ -173,7 +173,7 @@ Think of a newsletter. People who are interested sign up. When there is news, th
 
 ## 3. Command pattern
 
-Code: `command/`
+Code: [`command/`](command/)
 
 ```mermaid
 classDiagram
@@ -296,7 +296,7 @@ Command,  8 photos:  promotion + voucher + 10%, step by step -> 120 -> 90 -> 70 
 
 ## 4. Memento pattern
 
-Code: `momento/`
+Code: [`memento/`](memento/)
 
 ```mermaid
 classDiagram
@@ -339,8 +339,8 @@ The pattern has three roles:
 
 - Before each change, the demo calls `history.backup()`. `History` asks the editor for a snapshot and pushes it on the stack.
 - `history.undo()` pops the latest snapshot and hands it back to the editor. It returns `false` when there is nothing left, and the editor stays as it is.
-- `EditorState` fields are `final`, so a snapshot stays exactly as it was. `MomentoTest.snapshotIsNotAffectedByLaterEdits` checks this.
-- `EditorState`'s constructor and `getContent()` are package-private. Code outside the `momento` package can hold a snapshot but cannot create one or read it. Inside the package Java can't hide it from `History`; making `EditorState` a nested class of `Editor` would close that gap.
+- `EditorState` fields are `final`, so a snapshot stays exactly as it was. `MementoTest.snapshotIsNotAffectedByLaterEdits` checks this.
+- `EditorState`'s constructor and `getContent()` are package-private. Code outside the `memento` package can hold a snapshot but cannot create one or read it. Inside the package Java can't hide it from `History`; making `EditorState` a nested class of `Editor` would close that gap.
 
 **When to use it:** you need undo, a "reset to last saved", or a checkpoint you can roll back to, and the object's internals should stay private.
 
@@ -350,7 +350,7 @@ The pattern has three roles:
 
 **Memento vs Command:** both give you undo, in different ways.
 
-| | Command (`command/`) | Memento (`momento/`) |
+| | Command (`command/`) | Memento (`memento/`) |
 |---|---|---|
 | What is stored | The action, which knows how to reverse itself | A copy of the whole state before the change |
 | How undo works | `undo()` runs the opposite of `execute()` | `restore()` puts the old copy back |
@@ -363,7 +363,7 @@ In the demo, replacing the whole text with `SOLD` is easy to undo with a memento
 
 ## 5. State pattern
 
-Code: `state/`
+Code: [`state/`](state/)
 
 ```mermaid
 classDiagram
@@ -455,7 +455,7 @@ Think of a traffic light. The same button press, "next", does different things d
 
 ## 6. Iterator pattern
 
-Code: `iterator/`
+Code: [`iterator/`](iterator/)
 
 ```mermaid
 classDiagram
