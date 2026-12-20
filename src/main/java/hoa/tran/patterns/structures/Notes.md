@@ -4,6 +4,7 @@
 3. Adapter pattern: Wrap a class whose interface does not fit, so it can be used through the interface your code expects
 4. Decorator pattern: Wrap an object in another object with the same interface to add behaviour, without changing the original class
 5. Facade pattern: Give one simple entry point to a group of classes, so callers do not need to know how they work together
+6. Flyweight pattern: Share the common part of many similar objects instead of copying it into each one, to save memory
 
 The diagrams below use [Mermaid](https://mermaid.js.org/syntax/classDiagram.html). They render on GitHub and in most Markdown previews.
 
@@ -466,6 +467,78 @@ Think of a hotel reception desk. You ask for a room, and the receptionist deals 
 **Watch out:** a facade can grow into a "god class" that does everything. Keep each facade to one area, such as ordering, and keep the real work inside the subsystem classes.
 
 **Facade vs Adapter:** an adapter makes *one* class fit an interface you already have. A facade creates a *new, simpler* interface over *several* classes.
+
+---
+
+## 6. Flyweight pattern
+
+Code: `flyweight/`
+
+```mermaid
+classDiagram
+    class PinStyle {
+        <<final>>
+        -String propertyType
+        -String colour
+        -byte[] icon
+        +draw(latitude, longitude, label) String
+    }
+    class PinStyleFactory {
+        -Map~String, PinStyle~ styles
+        +get(propertyType, colour) PinStyle
+        +count() int
+    }
+    class MapPin {
+        <<record>>
+        +latitude() double
+        +longitude() double
+        +label() String
+        +style() PinStyle
+        +draw() String
+    }
+    class PropertyMap {
+        -List~MapPin~ pins
+        +addPin(latitude, longitude, label, propertyType, colour)
+        +render() List~String~
+        +memoryWithSharing() long
+        +memoryWithoutSharing() long
+    }
+    PinStyleFactory o-- PinStyle : creates once, then shares
+    MapPin o-- PinStyle : shared
+    PropertyMap o-- MapPin
+    PropertyMap ..> PinStyleFactory : asks for styles
+```
+
+**How it works**
+
+Think of a rubber stamp. To mark 10,000 houses on a paper map you don't carve 10,000 stamps. You carve one "house" stamp and press it in 10,000 places. The stamp is shared; only the place you press it changes.
+
+A pin's data splits into two parts:
+
+| Part | Also called | In this sample | Where it lives |
+|---|---|---|---|
+| Same for many pins | Intrinsic state | Property type, colour, icon image (20 KB) | `PinStyle`, shared |
+| Different for every pin | Extrinsic state | Latitude, longitude, label | `MapPin`, one per pin |
+
+- `PinStyle` is the flyweight. It holds the heavy, shared part and is immutable, so many pins can use the same object safely.
+- `PinStyleFactory` makes sure there is only one style per type and colour. `get()` creates a style the first time and returns the same object after that.
+- `MapPin` is small. It keeps its own position and label, plus a reference to a shared style. `draw()` passes its position and label into the style.
+- `PropertyMap` adds pins. It never creates a `PinStyle` itself (the constructor is package-private); it always goes through the factory.
+- The demo puts 10,000 pins on a map using 4 styles. Sharing needs about 0.56 MB; giving every pin its own icon would need about 200 MB. These are estimates from the sizes in the code, not measured memory.
+
+**When to use it:** you have a very large number of similar objects, most of their data is the same, and memory is the problem. Typical cases are map markers, characters in a text editor, tiles or particles in a game, and trees in a forest.
+
+**Watch out:**
+
+- A flyweight must be immutable. If one pin could change the shared colour, every pin of that type would change.
+- The code gets a bit harder to read, because one object is split into two. With 50 pins, the saving isn't worth it.
+- The factory keeps every style forever. That's fine for a few styles, but a factory keyed on something with endless values (say, every listing ID) would only grow.
+
+**Where you see it:** Java uses it in the standard library. `Integer.valueOf(100)` returns a cached object for values from -128 to 127, `Boolean.valueOf()` always returns one of two objects, and string literals are shared through the string pool. Browsers and map libraries reuse one marker image for many markers in the same way.
+
+**Flyweight vs Singleton:** a singleton means **one** object of a class for the whole program. A flyweight factory keeps **one object per key**: one green-house style, one blue-apartment style, and so on. Both share objects, but a flyweight splits an object's data so the shared part can be reused.
+
+**Flyweight vs Proxy cache:** the `proxy/` example also keeps objects so it doesn't load them twice. The proxy saves **time**: it skips a slow download. The flyweight saves **memory**: thousands of objects point to one shared copy instead of carrying their own.
 
 ---
 

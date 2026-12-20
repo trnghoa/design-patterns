@@ -4,6 +4,7 @@
 3. Command pattern: Pack an action into an object, so it can be stored, logged, undone and redone
 4. Memento pattern: Take a snapshot of an object's state so you can put it back later, without exposing what is inside
 5. State pattern: An object changes what it does when its status changes, as if it became a different class
+6. Iterator pattern: Walk through the items of a collection one by one, without knowing how the collection stores them
 
 The diagrams below use [Mermaid](https://mermaid.js.org/syntax/classDiagram.html). They render on GitHub and in most Markdown previews.
 
@@ -292,8 +293,11 @@ Command,  8 photos:  promotion + voucher + 10%, step by step -> 120 -> 90 -> 70 
 
 **They work well together.** A command can carry a strategy: an `ApplyOfferCommand(order, pricingStrategy)` would use the strategy to work out *how much* and the command to *apply it, log it and undo it*.
 ---
+
 ## 4. Memento pattern
+
 Code: `momento/`
+
 ```mermaid
 classDiagram
     class Editor {
@@ -320,32 +324,47 @@ classDiagram
     History o-- EditorState : stores
     History o-- Editor : saves and restores
 ```
+
 **How it works**
+
 Think of saving a game. Before the hard level you press "save". The save file is a sealed box: you can keep it and load it later, but you don't edit what is inside. Only the game knows how to read it.
+
 The pattern has three roles:
+
 | Role | Class | What it does |
 |---|---|---|
 | Originator | `Editor` | Holds the real state. Creates a snapshot with `createState()` and puts one back with `restore()` |
 | Memento | `EditorState` | The snapshot. Cannot be changed after it is created |
 | Caretaker | `History` | Decides when to save and when to go back. Keeps the snapshots in a stack, never looks inside them |
+
 - Before each change, the demo calls `history.backup()`. `History` asks the editor for a snapshot and pushes it on the stack.
 - `history.undo()` pops the latest snapshot and hands it back to the editor. It returns `false` when there is nothing left, and the editor stays as it is.
 - `EditorState` fields are `final`, so a snapshot stays exactly as it was. `MomentoTest.snapshotIsNotAffectedByLaterEdits` checks this.
 - `EditorState`'s constructor and `getContent()` are package-private. Code outside the `momento` package can hold a snapshot but cannot create one or read it. Inside the package Java can't hide it from `History`; making `EditorState` a nested class of `Editor` would close that gap.
+
 **When to use it:** you need undo, a "reset to last saved", or a checkpoint you can roll back to, and the object's internals should stay private.
+
 **Watch out:** each snapshot is a full copy of the state. For a large object (a big image, a long document) many snapshots use a lot of memory. Limit the history size, or store only what changed.
+
 **Where you see it:** "Save draft" and Ctrl+Z in editors, database transactions that roll back to a savepoint, and Step Functions or Spring Batch checkpoints that let a job restart from the last saved step.
+
 **Memento vs Command:** both give you undo, in different ways.
+
 | | Command (`command/`) | Memento (`momento/`) |
 |---|---|---|
 | What is stored | The action, which knows how to reverse itself | A copy of the whole state before the change |
 | How undo works | `undo()` runs the opposite of `execute()` | `restore()` puts the old copy back |
 | Easy when | The reverse step is simple (remove the line you added) | The reverse step is hard, or changes are many and mixed |
 | Memory | Small: one action at a time | Larger: one full copy per snapshot |
+
 In the demo, replacing the whole text with `SOLD` is easy to undo with a memento. With a command you would have to remember the old text yourself, which is a memento inside a command. Many real editors combine them this way.
+
 ---
+
 ## 5. State pattern
+
 Code: `state/`
+
 ```mermaid
 classDiagram
     class OrderState {
@@ -384,7 +403,9 @@ classDiagram
     OrderState <|.. CancelledState
     PhotoOrder o-- OrderState : current state
 ```
+
 The allowed moves:
+
 ```mermaid
 stateDiagram-v2
     [*] --> RECEIVED
@@ -397,8 +418,11 @@ stateDiagram-v2
     DELIVERED --> IN_EDITING : requestCorrection
     CANCELLED --> [*]
 ```
+
 **How it works**
+
 Think of a traffic light. The same button press, "next", does different things depending on the colour: green goes to yellow, yellow goes to red. Each colour knows its own next step, so the light itself doesn't need a big `if` on its colour.
+
 - `PhotoOrder` is the context. Its methods (`approve()`, `cancel()`, ...) are the same whatever the status. Each one just hands the call to the current state object.
 - `OrderState` is the state. Every action has a default that throws "Cannot approve an order that is RECEIVED". A state overrides only the actions it allows.
 - Each status is its own small class, and it decides where the order goes next:
@@ -410,13 +434,103 @@ Think of a traffic light. The same button press, "next", does different things d
 - States move the order with `changeTo()`, which is package-private. Outside code can't jump an order straight to `DELIVERED`; it has to go through the allowed actions. Every move is written to the history.
 - A refused action throws before anything changes, so the order and its history stay as they were. `StateTest.refusedActionExplainsWhyAndChangesNothing` checks this.
 - To add a status, such as `ON_HOLD`, you add one class and change only the states that can move into or out of it. `PhotoOrder` doesn't change.
+
 **When to use it:** an object has clear statuses, and what each action does depends on the status. The sign is the same `switch (status)` repeated in many methods.
+
 **Watch out:** for 2 or 3 statuses with simple rules, an enum with a `switch` is easier to read. The pattern pays off when there are many statuses or the rules per status grow.
+
 **Where you see it:** order and job lifecycles. HPP jobs and Retail Core orders move through statuses with rules about what is allowed in each. AWS Step Functions and Spring State Machine describe the same idea as configuration instead of classes.
+
 **State vs Strategy:** the class diagrams look almost the same: a context holding one object behind an interface. The difference is who changes it.
+
 | | Strategy (`strategy/`) | State (`state/`) |
 |---|---|---|
 | Who picks the object | The caller, with `setStrategy()` | The state objects themselves, with `changeTo()` |
 | Do they know each other | No. Each strategy stands alone | Yes. Each state knows which states come next |
 | What it models | Different ways to do one job | Different stages in an object's life |
+
 **State vs Observer:** they fit together. The `observer/` example uses the same statuses. `OrderTracker` tells everyone that the status changed; the State pattern decides whether that change is allowed in the first place.
+
+---
+
+## 6. Iterator pattern
+
+Code: `iterator/`
+
+```mermaid
+classDiagram
+    class Iterable~T~ {
+        <<interface>>
+        +iterator() Iterator~T~
+    }
+    class Iterator~T~ {
+        <<interface>>
+        +hasNext() boolean
+        +next() T
+    }
+    class ListingCatalog {
+        -Listing[] items
+        -int size
+        -int modCount
+        +add(listing)
+        +iterator() Iterator~Listing~
+        +where(condition) Iterable~Listing~
+        +pages(pageSize) Iterable~List~
+    }
+    class CatalogIterator {
+        -int position
+        -int expectedModCount
+        +hasNext() boolean
+        +next() Listing
+    }
+    class FilteringIterator~T~ {
+        -Iterator~T~ source
+        -Predicate~T~ condition
+        +hasNext() boolean
+        +next() T
+    }
+    class PageIterator~T~ {
+        -Iterator~T~ source
+        -int pageSize
+        +hasNext() boolean
+        +next() List~T~
+    }
+    Iterable <|.. ListingCatalog
+    Iterator <|.. CatalogIterator
+    Iterator <|.. FilteringIterator
+    Iterator <|.. PageIterator
+    ListingCatalog ..> CatalogIterator : creates
+    CatalogIterator o-- ListingCatalog : reads
+    FilteringIterator o-- Iterator : wraps
+    PageIterator o-- Iterator : wraps
+```
+
+**How it works**
+
+Think of a TV remote. You press "next channel" without knowing how the TV stores its channel list. The remote also remembers where you are, so you can stop and carry on later.
+
+The pattern has two roles, and Java already has an interface for each:
+
+| Role | Java interface | In this sample |
+|---|---|---|
+| Collection | `Iterable` | `ListingCatalog`. Hands out iterators |
+| Iterator | `Iterator` | `CatalogIterator`, `FilteringIterator`, `PageIterator`. Each one walks the listings and remembers its position |
+
+- `ListingCatalog` stores listings in a plain array that doubles in size when full. Nothing outside the package can see the array. Callers only get iterators, so the storage could change without touching any loop.
+- Because the catalog implements `Iterable`, it works in a normal Java `for (Listing l : catalog)` loop. The compiler turns that loop into `hasNext()` and `next()` calls.
+- The same catalog can be walked in different ways, and the loop looks the same each time:
+  - `CatalogIterator`: every listing, in the order added.
+  - `where(condition)`: only the matches, e.g. Copenhagen with 3 or more bedrooms. `FilteringIterator` skips the rest.
+  - `pages(3)`: groups of 3, like a results page on a website. `PageIterator` collects them, and the last page may be shorter.
+- `FilteringIterator` and `PageIterator` wrap any `Iterator`, not just the catalog's. That's the Decorator idea applied to iterators.
+- Each iterator keeps its own position, so two loops over the same catalog don't disturb each other.
+- `CatalogIterator` is fail-fast. If a listing is added during a loop, the next call throws `ConcurrentModificationException` instead of returning confusing results. `IteratorTest.addingDuringALoopIsDetected` checks this.
+- `FilteringIterator.hasNext()` can only answer by looking ahead, so it finds the next match early and keeps it until `next()` is called. Calling `hasNext()` twice doesn't skip anything; `IteratorTest.hasNextCanBeCalledManyTimesWithoutSkipping` checks this.
+
+**When to use it:** you have a collection with its own storage (a tree, a custom array, results fetched page by page from an API), and callers should be able to loop over it without knowing how it's stored. Also when you want several ways to walk the same data.
+
+**Watch out:** in everyday Java you rarely write an iterator by hand. `List`, `Set` and `Map` already have them, and streams (`catalog.stream().filter(...)`) cover most filtering. Write your own when the storage is your own, or when items arrive lazily, one page at a time.
+
+**Where you see it:** every Java collection and the for-each loop. `ResultSet.next()` in JDBC walks database rows. AWS SDK paginators (for example, listing S3 objects) hide the "fetch the next page" calls behind an iterator.
+
+**Iterator vs Composite:** the `structures/composite` example builds a tree of departments and employees. An iterator is how you would walk that tree, depth-first or level by level, without the caller knowing it is a tree.
